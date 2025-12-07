@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: activeapp-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: activeapp-api
+  template:
+    metadata:
+      labels:
+        app: activeapp-api
+    spec:
+      containers:
+      - name: activetech-api
+        image: docker.io/yemishabi/active-app:latest
+        ports:
+        - containerPort: 8080
